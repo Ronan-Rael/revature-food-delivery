@@ -272,14 +272,46 @@
       "id": 1,
       "username": "testuser",
       "password": "password123",
-      "name": "Test User"
+      "name": "Test User",
+      "phone": "555-0100",
+      "street": "100 Example Street",
+      "city": "Faketown",
+      "state": "TX",
+      "zip": "00000"
     },
     {
       "id": 2,
       "username": "demo",
       "password": "demo123",
-      "name": "Demo User"
+      "name": "Demo User",
+      "phone": "555-0101",
+      "street": "200 Sample Avenue",
+      "city": "Faketown",
+      "state": "TX",
+      "zip": "00000"
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "id": 1,
+      "userId": 1,
+      "restaurantId": 1,
+      "items": [
+        {
+          "dishId": 1,
+          "quantity": 2
+        },
+        {
+          "dishId": 2,
+          "quantity": 1
+        }
+      ],
+      "total": 30.99,
+      "phone": "555-0100",
+      "paymentMethod": "CARD",
+      "cardNumber": "1111222233334444",
+      "status": "PLACED",
+      "createdAt": "2026-12-22T18:30:00Z"
+    }
+  ]
 }
