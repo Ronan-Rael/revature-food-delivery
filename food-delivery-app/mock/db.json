@@ -1,0 +1,317 @@
+{
+  "restaurants": [
+    {
+      "id": 1,
+      "name": "Spice Hub",
+      "cuisine": "Indian",
+      "rating": 4.5,
+      "description": "North Indian curries and tandoor dishes.",
+      "address": "12 Curry Lane"
+    },
+    {
+      "id": 2,
+      "name": "Pasta Piazza",
+      "cuisine": "Italian",
+      "rating": 4.2,
+      "description": "Fresh pasta and wood-fired pizza.",
+      "address": "48 Olive Street"
+    },
+    {
+      "id": 3,
+      "name": "Dragon Wok",
+      "cuisine": "Chinese",
+      "rating": 3.9,
+      "description": "Wok-tossed noodles, rice and dumplings.",
+      "address": "7 Lantern Road"
+    },
+    {
+      "id": 4,
+      "name": "Taco Fiesta",
+      "cuisine": "Mexican",
+      "rating": 4.0,
+      "description": "Street-style tacos and burritos.",
+      "address": "301 Sunset Avenue"
+    },
+    {
+      "id": 5,
+      "name": "Sakura Sushi",
+      "cuisine": "Japanese",
+      "rating": 4.7,
+      "description": "Sushi, ramen and small plates.",
+      "address": "19 Blossom Court"
+    },
+    {
+      "id": 6,
+      "name": "Burger Barn",
+      "cuisine": "American",
+      "rating": 3.6,
+      "description": "Burgers, fries and shakes.",
+      "address": "85 Ranch Boulevard"
+    }
+  ],
+  "dishes": [
+    {
+      "id": 1,
+      "restaurantId": 1,
+      "name": "Paneer Tikka",
+      "description": "Char-grilled marinated cottage cheese.",
+      "category": "Starter",
+      "price": 8.5,
+      "veg": true
+    },
+    {
+      "id": 2,
+      "restaurantId": 1,
+      "name": "Butter Chicken",
+      "description": "Chicken in a creamy tomato sauce.",
+      "category": "Main",
+      "price": 13.99,
+      "veg": false
+    },
+    {
+      "id": 3,
+      "restaurantId": 1,
+      "name": "Dal Makhani",
+      "description": "Slow-cooked black lentils.",
+      "category": "Main",
+      "price": 10.5,
+      "veg": true
+    },
+    {
+      "id": 4,
+      "restaurantId": 1,
+      "name": "Gulab Jamun",
+      "description": "Milk dumplings in rose syrup.",
+      "category": "Dessert",
+      "price": 5.0,
+      "veg": true
+    },
+    {
+      "id": 5,
+      "restaurantId": 2,
+      "name": "Bruschetta",
+      "description": "Toasted bread with tomato and basil.",
+      "category": "Starter",
+      "price": 6.5,
+      "veg": true
+    },
+    {
+      "id": 6,
+      "restaurantId": 2,
+      "name": "Margherita Pizza",
+      "description": "Tomato, mozzarella and basil.",
+      "category": "Main",
+      "price": 12.0,
+      "veg": true
+    },
+    {
+      "id": 7,
+      "restaurantId": 2,
+      "name": "Spaghetti Carbonara",
+      "description": "Egg, pecorino and guanciale.",
+      "category": "Main",
+      "price": 14.5,
+      "veg": false
+    },
+    {
+      "id": 8,
+      "restaurantId": 2,
+      "name": "Tiramisu",
+      "description": "Coffee-soaked sponge with mascarpone.",
+      "category": "Dessert",
+      "price": 7.0,
+      "veg": true
+    },
+    {
+      "id": 9,
+      "restaurantId": 3,
+      "name": "Vegetable Spring Rolls",
+      "description": "Crisp rolls with sweet chili sauce.",
+      "category": "Starter",
+      "price": 5.5,
+      "veg": true
+    },
+    {
+      "id": 10,
+      "restaurantId": 3,
+      "name": "Kung Pao Chicken",
+      "description": "Spicy chicken with peanuts.",
+      "category": "Main",
+      "price": 12.5,
+      "veg": false
+    },
+    {
+      "id": 11,
+      "restaurantId": 3,
+      "name": "Vegetable Hakka Noodles",
+      "description": "Stir-fried noodles and vegetables.",
+      "category": "Main",
+      "price": 9.99,
+      "veg": true
+    },
+    {
+      "id": 12,
+      "restaurantId": 3,
+      "name": "Mango Pudding",
+      "description": "Chilled mango custard.",
+      "category": "Dessert",
+      "price": 4.5,
+      "veg": true
+    },
+    {
+      "id": 13,
+      "restaurantId": 4,
+      "name": "Guacamole and Chips",
+      "description": "Fresh avocado dip.",
+      "category": "Starter",
+      "price": 6.0,
+      "veg": true
+    },
+    {
+      "id": 14,
+      "restaurantId": 4,
+      "name": "Carne Asada Tacos",
+      "description": "Grilled steak, onion and cilantro.",
+      "category": "Main",
+      "price": 11.0,
+      "veg": false
+    },
+    {
+      "id": 15,
+      "restaurantId": 4,
+      "name": "Bean Burrito",
+      "description": "Beans, rice, cheese and salsa.",
+      "category": "Main",
+      "price": 9.0,
+      "veg": true
+    },
+    {
+      "id": 16,
+      "restaurantId": 4,
+      "name": "Churros",
+      "description": "Cinnamon sugar with chocolate dip.",
+      "category": "Dessert",
+      "price": 5.5,
+      "veg": true
+    },
+    {
+      "id": 17,
+      "restaurantId": 5,
+      "name": "Edamame",
+      "description": "Steamed salted soybeans.",
+      "category": "Starter",
+      "price": 4.5,
+      "veg": true
+    },
+    {
+      "id": 18,
+      "restaurantId": 5,
+      "name": "Salmon Nigiri",
+      "description": "Six pieces of salmon over rice.",
+      "category": "Main",
+      "price": 13.0,
+      "veg": false
+    },
+    {
+      "id": 19,
+      "restaurantId": 5,
+      "name": "Vegetable Ramen",
+      "description": "Miso broth with seasonal vegetables.",
+      "category": "Main",
+      "price": 12.5,
+      "veg": true
+    },
+    {
+      "id": 20,
+      "restaurantId": 5,
+      "name": "Mochi Ice Cream",
+      "description": "Three assorted pieces.",
+      "category": "Dessert",
+      "price": 6.0,
+      "veg": true
+    },
+    {
+      "id": 21,
+      "restaurantId": 6,
+      "name": "Chicken Wings",
+      "description": "Tossed in buffalo sauce.",
+      "category": "Starter",
+      "price": 8.0,
+      "veg": false
+    },
+    {
+      "id": 22,
+      "restaurantId": 6,
+      "name": "Classic Cheeseburger",
+      "description": "Beef patty, cheddar and pickles.",
+      "category": "Main",
+      "price": 10.99,
+      "veg": false
+    },
+    {
+      "id": 23,
+      "restaurantId": 6,
+      "name": "Veggie Burger",
+      "description": "Black bean patty with avocado.",
+      "category": "Main",
+      "price": 10.0,
+      "veg": true
+    },
+    {
+      "id": 24,
+      "restaurantId": 6,
+      "name": "Chocolate Shake",
+      "description": "Thick chocolate milkshake.",
+      "category": "Dessert",
+      "price": 5.0,
+      "veg": true
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "username": "testuser",
+      "password": "password123",
+      "name": "Test User",
+      "phone": "555-0100",
+      "street": "100 Example Street",
+      "city": "Faketown",
+      "state": "TX",
+      "zip": "00000"
+    },
+    {
+      "id": 2,
+      "username": "demo",
+      "password": "demo123",
+      "name": "Demo User",
+      "phone": "555-0101",
+      "street": "200 Sample Avenue",
+      "city": "Faketown",
+      "state": "TX",
+      "zip": "00000"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "userId": 1,
+      "restaurantId": 1,
+      "items": [
+        {
+          "dishId": 1,
+          "quantity": 2
+        },
+        {
+          "dishId": 2,
+          "quantity": 1
+        }
+      ],
+      "total": 30.99,
+      "phone": "555-0100",
+      "paymentMethod": "CARD",
+      "cardNumber": "1111222233334444",
+      "status": "PLACED",
+      "createdAt": "2026-12-22T18:30:00Z"
+    }
+  ]
+}

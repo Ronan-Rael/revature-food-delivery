@@ -4,11 +4,22 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Development server
 
+### Serve without MockAPI
 To start a local development server, run:
 
 ```bash
 ng serve
 ```
+
+### Serve + Mock API
+
+`npm start` runs json-server on port `3000` and the Angular dev server. The app reaches the mock API through `/api`, using `proxy.conf.json`.
+
+- `npm run mock` starts only the mock API.
+- Seed data is in `mock/db.json`. Plain `ng serve` does not start the mock API.
+- The mock API runs on a copy, `mock/db.local.json`, which Git ignores. Changes made through the API, such as new orders, are saved there and reset when the mock API restarts.
+- To change the seed data, edit `mock/db.json` and restart the mock API.
+- The logins in `mock/db.json` are fake and for local testing only.
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
