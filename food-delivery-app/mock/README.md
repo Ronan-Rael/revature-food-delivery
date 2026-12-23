@@ -19,7 +19,7 @@ The structure of the data in `db.json`. Update this file when the data changes.
 | `POST` | `/api/cart/items` | Add to cart | USER | `dishId`, `quantity` | Cart |
 | `PUT` | `/api/cart/items/{id}` | Change quantity | USER | `quantity` | Cart |
 | `DELETE` | `/api/cart/items/{id}` | Remove item | USER | | Cart |
-| `POST` | `/api/orders` | Place an order from the cart | USER | `paymentMethod`, `cardNumber`, `phone` | Order |
+| `POST` | `/api/orders` | Place an order from the cart | USER | `phone` | Order |
 
 USER endpoints need the header `Authorization: Bearer <token>` and return `401` without it. The mock token is not a real JWT.
 
@@ -35,7 +35,7 @@ Failed requests return the status code and this body:
 
 | Status | When |
 |---|---|
-| `400` | Invalid `dishId`, `quantity` or `paymentMethod`, a `CARD` order without `cardNumber`, or ordering with an empty cart |
+| `400` | Invalid `dishId` or `quantity`, or ordering with an empty cart |
 | `401` | Wrong username or password, or a missing or invalid token |
 | `404` | Unknown path or method, or no such restaurant, dish or cart item |
 | `409` | Adding a dish from a different restaurant than those in the cart |
@@ -93,8 +93,6 @@ An order holds dishes from one restaurant only. It is delivered to the address o
 | `items` | array | The cart's items at time of order, without their `id` (`dishId`, `quantity`) |
 | `total` | number | Sum of each dish's `price` x `quantity` for each item in order |
 | `phone` | string | Defaults to the user's phone |
-| `paymentMethod` | string | `CASH` or `CARD` |
-| `cardNumber` | string | Only for `CARD`. Fake numbers only, such as `1111222233334444` |
 | `status` | string | `PLACED`, `CANCELLED` or `DELIVERED`. New orders start as `PLACED` |
 | `createdAt` | string | ISO 8601 date and time |
 

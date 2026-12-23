@@ -308,8 +308,6 @@
       ],
       "total": 30.99,
       "phone": "555-0100",
-      "paymentMethod": "CARD",
-      "cardNumber": "1111222233334444",
       "status": "PLACED",
       "createdAt": "2026-12-22T18:30:00Z"
     }

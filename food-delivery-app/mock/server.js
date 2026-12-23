@@ -88,11 +88,9 @@ server.delete('/api/cart/items/:id', requireUser, (req, res) => {
 
 // Orders
 server.post('/api/orders', requireUser, (req, res) => {
-  const { paymentMethod, cardNumber, phone = req.user.phone } = req.body;
+  const { phone = req.user.phone } = req.body;
   const { items, total } = cartOf(req.user);
   if (!items.length) return fail(res, 400, 'The cart is empty');
-  if (!['CASH', 'CARD'].includes(paymentMethod)) return fail(res, 400, 'Invalid paymentMethod');
-  if (paymentMethod === 'CARD' && !cardNumber) return fail(res, 400, 'cardNumber is required');
 
   const order = {
     id: nextId(data.orders),
@@ -101,8 +99,6 @@ server.post('/api/orders', requireUser, (req, res) => {
     items: items.map(({ dishId, quantity }) => ({ dishId, quantity })),
     total,
     phone,
-    paymentMethod,
-    ...(paymentMethod === 'CARD' && { cardNumber }),
     status: 'PLACED',
     createdAt: new Date().toISOString(),
   };
