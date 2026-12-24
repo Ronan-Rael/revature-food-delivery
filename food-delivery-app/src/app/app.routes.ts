@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
-// import { authGuard } from './core/guards/auth';
-// ^ For authentication features, use t
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
   // Home
@@ -55,14 +54,14 @@ export const routes: Routes = [
   {
     path: 'cart',
     title: 'Cart | Food Delivery',
-    // canActivate: [authGuard],
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/cart-page/cart-page').then((m) => m.CartPage),
   },
   {
     path: 'checkout',
     title: 'Checkout | Food Delivery',
-    // canActivate: [authGuard],
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/checkout-page/checkout-page').then((m) => m.CheckoutPage),
   },
