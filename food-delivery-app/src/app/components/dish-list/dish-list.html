@@ -1,0 +1,17 @@
+<div class="container">
+    <div class="row">
+        @for(dish of dishes(); track dish.id){
+            <div class="col-sm-6">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h5>{{dish.name}}</h5>
+                        <p>{{dish.description}}</p>
+                        @if(dish.veg){
+                            <span class="badge text-bg-success">V</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
