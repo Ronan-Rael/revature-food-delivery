@@ -2,9 +2,10 @@ import { Component, inject, signal } from '@angular/core';
 import { Dish } from '../../models/dish';
 import { RestaurantData } from '../../services/restaurant-data';
 import { ActivatedRoute } from '@angular/router';
+import { VegBadge } from '../veg-badge/veg-badge';
 
 @Component({
-  imports: [],
+  imports: [VegBadge],
   selector: 'app-dish-list',
   styleUrl: './dish-list.css',
   templateUrl: './dish-list.html',
