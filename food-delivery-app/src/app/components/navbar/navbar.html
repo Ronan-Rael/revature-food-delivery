@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a class="brand" routerLink="/" aria-label="FoodDelivery home"> FoodDelivery </a>
+
+    <div class="nav-links">
+      <a
+        class="nav-link"
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Home
+      </a>
+      <a class="nav-link" routerLink="/restaurants" routerLinkActive="active"> Restaurants </a>
+    </div>
+
+    <a class="login-link" routerLink="/login" routerLinkActive="active"> Login </a>
+  </div>
+</nav>
