@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { ResterauntData } from './resteraunt-data';
+import { RestaurantData } from './restaurant-data';
 
-describe('ResterauntData', () => {
-  let service: ResterauntData;
+describe('RestaurantData', () => {
+  let service: RestaurantData;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(ResterauntData);
+    service = TestBed.inject(RestaurantData);
   });
 
   it('should be created', () => {
