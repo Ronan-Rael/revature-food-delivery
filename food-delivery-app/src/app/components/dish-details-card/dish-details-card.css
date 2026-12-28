@@ -1,0 +1,11 @@
+/* Hide the native spinner arrows; the +/- buttons handle quantity */
+input[type='number'] {
+    appearance: textfield;
+    text-align: center;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}

@@ -1,0 +1,66 @@
+<div class="card w-100 h-75 p-3 d-flex flex-column gap-1">
+    
+    <!-- Title and price for the item-->
+    <div class="d-flex flex-row justify-content-between align-items-baseline">
+        <h2>{{dish().name}}</h2>
+        <h3>{{dish().price | currency}}</h3>
+    </div>
+
+    <!-- Category and vegetarian tags -->
+    <div class="d-flex gap-2">
+        @if(dish().category) {
+            <app-tag [label]="dish().category" />
+        }
+        @if(dish().veg) {
+            <app-veg-badge />
+        }
+    </div>
+    <hr>
+
+    <!-- Description / image of the card shown side by side (if image exists)-->
+    <div class="d-flex flex-row">
+        <div>
+            @if(dish().img) {
+                <img src="{{dish().img}}" alt="{{dish().name}}">
+            }
+        </div>
+        <div><p>{{dish().description}}</p></div>
+    </div>
+
+    <!-- Form for adding to cart -->
+    <form class="mt-auto align-self-end" [formGroup]="cartForm" (ngSubmit)="addToCart()">
+        <div class="d-flex flex-column gap-3">
+            <div class="d-flex justify-content-center align-items-center">
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    aria-label="Decrease quantity"
+                    (click)="updateQuantity(-1)"
+                >
+                    -
+                </button>
+                <input
+                    class="form-control mx-2"
+                    style="width: 4rem"
+                    type="number"
+                    min="1"
+                    step="1"
+                    formControlName="quantity"
+                    aria-label="Quantity"
+                >
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    aria-label="Increase quantity"
+                    (click)="updateQuantity(1)"
+                >
+                    +
+                </button>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="fs-5" aria-live="polite">Total: {{totalCost() | currency}}</span>
+                <button type="submit" class="btn btn-primary">Add to Cart</button>
+            </div>
+        </div>
+    </form>
+</div>
