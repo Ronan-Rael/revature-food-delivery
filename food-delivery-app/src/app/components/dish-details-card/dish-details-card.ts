@@ -17,6 +17,7 @@ export class DishDetailsCard {
   private readonly formBuilder = inject(FormBuilder);
 
   dish = input.required<Dish>();
+  restaurantName = input('');
 
   readonly cartForm = this.formBuilder.nonNullable.group({
     quantity: [1, [Validators.required, Validators.min(1)]],

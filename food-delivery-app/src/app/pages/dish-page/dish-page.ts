@@ -17,6 +17,7 @@ export class DishPage {
   route = inject(ActivatedRoute);
 
   dish = signal<Dish | null>(null);
+  restaurantName = signal('');
 
   constructor(){
     // Extract dish id from route parameter
@@ -24,6 +25,9 @@ export class DishPage {
 
     this.dataService.getDish(this.id).subscribe((res: Dish) => {
       this.dish.set(res);
+      this.dataService.getRestaurant(res.restaurantId).subscribe((restaurant) => {
+        this.restaurantName.set(restaurant.name);
+      });
     });
   }
 }

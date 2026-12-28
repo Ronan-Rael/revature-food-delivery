@@ -48,6 +48,14 @@ describe('DishDetailsCard', () => {
     expect(component.totalCost()).toBe(0);
   });
 
+  it('should show the restaurant name in gray text', async () => {
+    fixture.componentRef.setInput('restaurantName', 'Spice Hub');
+    await fixture.whenStable();
+
+    const name = fixture.nativeElement.querySelector('.text-body-secondary') as HTMLElement;
+    expect(name?.textContent?.trim()).toBe('Spice Hub');
+  });
+
   it('should log the cart form value when adding to cart', () => {
     const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
 

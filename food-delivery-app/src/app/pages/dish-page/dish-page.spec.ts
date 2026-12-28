@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { DishPage } from './dish-page';
 
@@ -21,5 +21,18 @@ describe('DishPage', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it("should show the name of the dish's restaurant", async () => {
+    const http = TestBed.inject(HttpTestingController);
+    http
+      .expectOne((req) => req.url.includes('/dishes/'))
+      .flush({ id: 1, restaurantId: 7, name: 'Test Dish', price: 2 });
+    http
+      .expectOne((req) => req.url.endsWith('/restaurants/7'))
+      .flush({ id: 7, name: 'Spice Hub' });
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.textContent).toContain('Spice Hub');
   });
 });
