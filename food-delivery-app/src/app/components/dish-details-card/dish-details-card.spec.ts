@@ -53,7 +53,7 @@ describe('DishDetailsCard', () => {
     await fixture.whenStable();
 
     const name = fixture.nativeElement.querySelector('.text-body-secondary') as HTMLElement;
-    expect(name?.textContent?.trim()).toBe('Spice Hub');
+    expect(name?.textContent?.trim()).toBe('from Spice Hub');
   });
 
   it('should log the cart form value when adding to cart', () => {
