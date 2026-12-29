@@ -1,1 +1,19 @@
-<p>home-page works!</p>
+<!-- Jumbotron to welcome users / explain app -->
+<div class="jumbotron jumbotron-fluid text-center bg-secondary-subtle p-4">
+    <div class="container">
+        <h1 class="display-4">Food Delivery App</h1>
+        <p class="lead">An application for browsing restaurants, their dishes, and making orders.</p>
+        <a [routerLink]="['/restaurants']" class="btn btn-primary">
+            <h5 class="card-title">Browse Restaurants</h5>
+        </a>
+    </div>
+</div>
+
+<!-- Container for top 3 restaurant cards-->
+<div class="container p-4">
+    <div class="row row-cols-1 row-cols-md-3 g-2">
+        @for(restaurant of restaurants(); track restaurant.id){
+            <app-restaurant-card class="col" [restaurant]="restaurant"></app-restaurant-card>
+        }
+    </div>
+</div>
