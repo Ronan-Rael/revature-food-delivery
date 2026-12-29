@@ -1,0 +1,26 @@
+:host {
+    display: grid;
+}
+
+/* Not Bootstrap's shadow-sm: its !important would block the hover shadow */
+.restaurant-card {
+    box-shadow: var(--bs-box-shadow-sm);
+    transition: box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.restaurant-card:hover {
+    border-color: #c7c7c7;
+    box-shadow: var(--bs-box-shadow);
+}
+
+.restaurant-card:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+}
+
+svg {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    fill: currentColor;
+}
