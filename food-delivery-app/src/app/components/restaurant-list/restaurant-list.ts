@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { Restaurant } from '../../models/restaurant';
 import { RestaurantData } from '../../services/restaurant-data';
-import { RouterLink } from '@angular/router';
+import { RestaurantCard } from '../restaurant-card/restaurant-card';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RestaurantCard],
   selector: 'app-restaurant-list',
   styleUrl: './restaurant-list.css',
   templateUrl: './restaurant-list.html',
