@@ -23,12 +23,7 @@ export class HomePage {
       
       // Set this.restaurants to the top 3 by rating
       this.restaurants.set(res
-        .sort(
-          (a, b) => {
-            // Will return -1 if their rating is equal
-            return a.rating > b.rating ? 1 : -1;
-          }
-        ).splice(0, 3)
+        .sort((a, b) => b.rating - a.rating).splice(0, 3)
       )
     })
   }
