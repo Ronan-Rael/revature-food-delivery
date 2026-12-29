@@ -1,3 +1,20 @@
+
+
 app-searchbar{
     margin:20px;
+    width: 40%;
+}
+.row{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    justify-content: center;
+}
+select{
+    width:auto;
+    min-width: 0;
+}
+.col{
+    flex: 0 0 0;
 }

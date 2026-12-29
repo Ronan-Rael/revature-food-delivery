@@ -13,6 +13,7 @@ export class RestaurantList {
   restaurants = signal<Restaurant[]>([]);
   private data = inject(RestaurantData);
   query = input<string>("");
+  cuisine = input<string>("");
 
   constructor(){
     this.data.getRestaurants().subscribe((res: Restaurant[]) => {
@@ -23,12 +24,13 @@ export class RestaurantList {
   filteredRestaurants = computed(() => {
     const q = this.query().toLowerCase();
     const r = this.restaurants();
-    if(!q){
-      return r;
-    }
+    const c = this.cuisine().toLowerCase();
     return r.filter(restaurant =>
-      restaurant.name.toLowerCase().includes(q) ||
-      restaurant.cuisine.toLowerCase().includes(q)
+      (restaurant.name.toLowerCase().includes(q) ||
+      restaurant.cuisine.toLowerCase().includes(q) ||
+      !q) &&
+      restaurant.cuisine.toLowerCase().includes(c)
+      
     )
   });
 }

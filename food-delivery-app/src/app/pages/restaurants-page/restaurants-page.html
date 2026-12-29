@@ -1,2 +1,23 @@
-<app-searchbar [placeholder]="'Search Restaurants'" (searchQuery)="onSearch($event)"></app-searchbar>
-<app-restaurant-list [query]="query"></app-restaurant-list>
+<div class="row">
+    <app-searchbar [placeholder]="'Search Restaurants'" (searchQuery)="onSearch($event)"></app-searchbar>
+    <div class="col">
+        <small class="h5">Cuisine</small>
+        <select id="cuisine-select"
+            [(ngModel)]="selectedCuisine">
+
+            @for(cuisine of cuisines; track $index){
+                <option [ngValue]=cuisine>{{cuisine}}</option>
+            }
+        </select>
+    </div>
+    
+
+</div>
+
+@if( selectedCuisine === null || selectedCuisine === "All"){
+    <app-restaurant-list [query]="query" [cuisine]="''"></app-restaurant-list>
+}
+@else {
+    <app-restaurant-list [query]="query" [cuisine]="selectedCuisine"></app-restaurant-list>
+}
+
