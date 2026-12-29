@@ -1,19 +1,28 @@
 <!-- Jumbotron to welcome users / explain app -->
-<div class="jumbotron jumbotron-fluid text-center bg-secondary-subtle p-4">
-    <div class="container">
-        <h1 class="display-4">Food Delivery App</h1>
-        <p class="lead">An application for browsing restaurants, their dishes, and making orders.</p>
-        <a [routerLink]="['/restaurants']" class="btn btn-primary">
-            <h5 class="card-title">Browse Restaurants</h5>
+<div class="container px-4">
+    <div class="d-flex flex-column gap-3 jumbotron text-center bg-secondary-subtle p-4 rounded-3 mt-4 shadow">
+        <h1 class="display-4 fw-bold">Food Delivery App</h1>
+        <p class="lead px-4">
+            An application for browsing restaurants, their dishes, and making orders.
+            <br>
+            Click below to browse restaurants, or choose from one of the highly rated restaurants below!
+        </p>
+        <a [routerLink]="['/restaurants']" class="browse-btn btn bg-dark w-auto align-self-center py-3 px-4 rounded-3">
+            <h5 class="text-white">Browse Restaurants</h5>
         </a>
     </div>
 </div>
 
+<br>
+<br>
+
 <!-- Container for top 3 restaurant cards-->
 <div class="container p-4">
-    <div class="row row-cols-1 row-cols-md-3 g-2">
+    <h2 class="fw-bold">Popular Restaurants</h2>
+    <hr>
+    <div class="row row-cols-1 row-cols-md-3 g-2 p-2">
         @for(restaurant of restaurants(); track restaurant.id){
-            <app-restaurant-card class="col" [restaurant]="restaurant"></app-restaurant-card>
+            <app-restaurant-card class="col p-3" [restaurant]="restaurant"></app-restaurant-card>
         }
     </div>
 </div>
