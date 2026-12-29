@@ -1,1 +1,2 @@
-<app-restaurant-list></app-restaurant-list>
+<app-searchbar [placeholder]="'Search Restaurants'" (searchQuery)="onSearch($event)"></app-searchbar>
+<app-restaurant-list [query]="query"></app-restaurant-list>

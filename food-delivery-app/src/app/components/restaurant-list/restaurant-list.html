@@ -1,11 +1,9 @@
 <div class="container">
     <h2 class="text-center"></h2>
 
-    <div class="row">
-        @for(restaurant of restaurants(); track restaurant.id){
-            <div class="col-sm-6">
-                <app-restaurant-card class="h-100" [restaurant]="restaurant" />
-            </div>
+    <div class="row restaurant-grid">
+        @for(restaurant of filteredRestaurants(); track restaurant.id){
+            <app-restaurant-card class="h-100" [restaurant]="restaurant" />
         }
     </div>
 </div>
