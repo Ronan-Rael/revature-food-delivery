@@ -1,0 +1,23 @@
+/* "Browse Restaurants" button: animate the pop smoothly in and out */
+.browse-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* On mouse hover or keyboard focus: lift, enlarge slightly and deepen the shadow */
+.browse-btn:hover,
+.browse-btn:focus-visible {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.25);
+}
+
+/* While clicked: settle back down a little so it feels pressed */
+.browse-btn:active {
+  transform: translateY(-1px) scale(1.01);
+}
+
+/* For users who prefer reduced motion: apply the effect without animating it */
+@media (prefers-reduced-motion: reduce) {
+  .browse-btn {
+    transition: none;
+  }
+}
