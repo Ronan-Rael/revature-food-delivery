@@ -65,7 +65,6 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/checkout-page/checkout-page').then((m) => m.CheckoutPage),
   },
-
   // Not Found: the wildcard must stay last
   {
     path: '**',

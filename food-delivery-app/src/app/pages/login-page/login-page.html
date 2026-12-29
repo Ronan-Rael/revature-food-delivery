@@ -1,1 +1,44 @@
-<p>login-page works!</p>
+<div class="container">
+    <div class="row">
+        <div class="col-md-4"></div>
+        <div class="col-md-4">
+            <div class="wrapper border  border-2 rounded-4">
+                <h2 class="text-center">Login</h2>
+                <h2 class="text-center"></h2>
+                <br>
+                <form [formGroup]="loginForm" (submit)="onSubmitHandler()">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" class="form-control" formControlName="email"
+                        [class.is-invalid]="email?.invalid && email?.touched">
+                            @if(email?.touched && email?.errors) {
+                                <div>
+                                    <small class="text-danger">Email is Required!</small>
+                                </div>
+                            }
+                    </div>
+                    <br>
+                    <div class="form-group">
+                        <label for="passowrd">Password</label>
+                        <input type="password" class="form-control" formControlName="password"
+                        [class.is-invalid]="password?.invalid && password?.touched">
+                        @if (password?.touched && password?.errors) {
+                            <div>
+                                <small class="text-danger">Password is Required</small>
+                            </div>
+                        }
+                    </div>
+                    <br>
+                    <div class="d-grid">
+                        <input type="submit" value="Login" class="btn btn-custom" [disabled]="loginForm.invalid">
+                    </div>
+                </form>
+                <br>
+                <p class="text-center">
+                    Don't have an account? <a href="/register">Register Here!</a>
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4"></div>
+    </div>
+</div>

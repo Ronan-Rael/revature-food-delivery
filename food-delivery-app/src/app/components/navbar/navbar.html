@@ -14,6 +14,11 @@
       <a class="nav-link" routerLink="/restaurants" routerLinkActive="active"> Restaurants </a>
     </div>
 
-    <a class="login-link" routerLink="/login" routerLinkActive="active"> Login </a>
+     @if (auth.isAuthenticated()) {
+      <button type="button" class="login-link" (click)="auth.logout()">Logout</button>
+    } @else {
+      <a class="login-link" [routerLink]="['/login']" routerLinkActive="active"> Login </a>
+    }
+
   </div>
 </nav>
