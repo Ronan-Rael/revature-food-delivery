@@ -14,6 +14,7 @@ export class RestaurantList {
   private data = inject(RestaurantData);
   query = input<string>("");
   cuisine = input<string>("");
+  minRating = input<number>(0);
 
   constructor(){
     this.data.getRestaurants().subscribe((res: Restaurant[]) => {
@@ -29,7 +30,8 @@ export class RestaurantList {
       (restaurant.name.toLowerCase().includes(q) ||
       restaurant.cuisine.toLowerCase().includes(q) ||
       !q) &&
-      restaurant.cuisine.toLowerCase().includes(c)
+      restaurant.cuisine.toLowerCase().includes(c) &&
+      restaurant.rating >= this.minRating()
       
     )
   });

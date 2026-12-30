@@ -1,7 +1,7 @@
 <div class="row">
     <app-searchbar [placeholder]="'Search Restaurants'" (searchQuery)="onSearch($event)"></app-searchbar>
     <div class="col">
-        <small class="h5">Cuisine</small>
+        <small class="h6">Cuisine</small>
         <select id="cuisine-select"
             [(ngModel)]="selectedCuisine">
 
@@ -10,14 +10,18 @@
             }
         </select>
     </div>
+    <div class="col">
+        <small class="h6">Minimum Rating</small>
+        <input type="number" id="minimumRating" [(ngModel)]="minimumRating" min="0" max="5" step="0.1" value="0">
+    </div>
     
 
 </div>
 
 @if( selectedCuisine === null || selectedCuisine === "All"){
-    <app-restaurant-list [query]="query" [cuisine]="''"></app-restaurant-list>
+    <app-restaurant-list [query]="query" [cuisine]="''" [minRating]="minimumRating"></app-restaurant-list>
 }
 @else {
-    <app-restaurant-list [query]="query" [cuisine]="selectedCuisine"></app-restaurant-list>
+    <app-restaurant-list [query]="query" [cuisine]="selectedCuisine" [minRating]="minimumRating"></app-restaurant-list>
 }
 

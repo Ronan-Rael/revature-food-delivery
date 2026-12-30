@@ -29,6 +29,7 @@ export class RestaurantsPage {
     "Other"
   ];
 
+  minimumRating: number = 0;
   selectedCuisine: string | null = "All";
 
   onSearch(data: string){
