@@ -33,6 +33,7 @@ export class RestaurantsPage {
   selectedCuisine: string | null = "All";
 
   onSearch(data: string){
+    
     this.query = data;
   }
   

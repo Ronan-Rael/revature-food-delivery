@@ -1,5 +1,5 @@
 <div class="row">
-    <app-searchbar [placeholder]="'Search Restaurants'" (searchQuery)="onSearch($event)"></app-searchbar>
+    <app-searchbar [placeholder]="'Search Restaurants'" onsubmit="event.preventDefault()" (searchQuery)="onSearch($event)"></app-searchbar>
     <div class="col">
         <small class="h6">Cuisine</small>
         <select id="cuisine-select"
